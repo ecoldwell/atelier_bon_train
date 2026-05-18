@@ -8,6 +8,8 @@ import { resolve } from "./presentation/resolve";
 import { structure } from "./structure";
 import { defaultDocumentNode } from "./defaultDocumentNode";
 import { codeInput } from "@sanity/code-input";
+import {internationalizedArray} from 'sanity-plugin-internationalized-array';
+import {documentInternationalization} from '@sanity/document-internationalization';
 
 // Define the actions that should be available for singleton documents
 const singletonActions = new Set([
@@ -28,7 +30,7 @@ const SANITY_STUDIO_PREVIEW_URL =
   process.env.SANITY_STUDIO_PREVIEW_URL || "http://localhost:3000";
 
 export default defineConfig({
-  title: "Schema UI: Starter",
+  title: "Atelier Bon Train",
   projectId,
   dataset,
   // Add and edit the content schema in the './sanity/schema' folder
@@ -62,5 +64,21 @@ export default defineConfig({
     visionTool({ defaultApiVersion: apiVersion }),
     codeInput(),
     media(),
+    internationalizedArray({
+      languages: [
+        {id: 'en', title: 'English'},
+        {id: 'fr', title: 'French'},
+      ],
+      defaultLanguages: ['en'],
+      fieldTypes: ['string'],
+    }),
+    documentInternationalization({
+      // Required configuration
+      supportedLanguages: [
+        {id: 'fr', title: 'French'},
+        {id: 'en', title: 'English'}
+      ],
+      schemaTypes: ['page'],
+    })
   ],
 });
